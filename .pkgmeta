@@ -20,3 +20,4 @@ ignore:
   - README.md
   - README_tests.md
   - tests
+  - documentation

@@ -1,5 +1,13 @@
 # AccountConsumes Changelog
 
+## [v3.1.5] - 2026-12-08
+
+### Added
+- documentation for devs
+
+### Changed
+- Basic cleanup to make the publish workflow work
+
 ## [v3.1.0] - 2026-12-08
 
 ### Added

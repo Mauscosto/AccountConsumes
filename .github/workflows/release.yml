@@ -44,12 +44,19 @@ jobs:
       - name: Package with BigWigsMods Packager
         uses: BigWigsMods/packager@v2
         with:
-          # Always build clean zip locally in .release/ without relying on packager's ref check
           args: -d
         env:
           CF_API_KEY: ${{ secrets.CF_API_KEY }}
           WAGO_API_TOKEN: ${{ secrets.WAGO_API_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract Current Version Notes from CHANGELOG.md
+        if: inputs.publish_release
+        run: |
+          awk '/^## \[/{if(found) exit; found=1; next} found{print}' CHANGELOG.md > release_notes.md
+          if [ ! -s release_notes.md ]; then
+            echo "Release ${{ github.ref_name }}" > release_notes.md
+          fi
 
       - name: Create GitHub Release & Upload Zip
         if: inputs.publish_release
@@ -57,5 +64,5 @@ jobs:
         with:
           tag_name: ${{ github.ref_name }}
           name: ${{ github.ref_name }}
-          body_path: CHANGELOG.md
+          body_path: release_notes.md
           files: .release/*.zip
