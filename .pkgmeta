@@ -18,4 +18,5 @@ ignore:
   - .vscode
   - CHANGELOG.md
   - README.md
+  - README_tests.md
   - tests
