@@ -8,6 +8,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
 jobs:
   unit-tests:
     name: Run Offline Lua Unit Tests
@@ -16,20 +19,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Lua 5.1 (WoW Runtime Compatible)
-        uses: leafo/gh-actions-lua@v10
-        with:
-          luaVersion: "5.1"
+      - name: Install Lua 5.1
+        run: sudo apt-get update && sudo apt-get install -y lua5.1
 
       - name: Run AccountConsumes Test Suite
-        run: lua tests/Runner.lua
+        run: lua5.1 tests/Runner.lua
 
   package-release:
     name: Package Addon Release
     needs: unit-tests
     runs-on: ubuntu-latest
-    # Runs on version tags (e.g., v3.1.0) or manual workflow dispatch;
-    # performs a dry-run zip build on standard branch pushes/PRs
     permissions:
       contents: write
     steps:
