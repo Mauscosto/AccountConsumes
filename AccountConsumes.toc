@@ -1,0 +1,46 @@
+## Interface: 11509
+## Title: AccountConsumes
+## Notes: Track needed and available consumables across all characters and profiles.
+## Author: Maus
+## Version: 3.1
+## SavedVariables: AccountConsumesDB
+## OptionalDeps: LibStub, CallbackHandler-1.0, LibDataBroker-1.1, LibDBIcon-1.0, Titan
+
+embeds.xml 
+
+core\Init.lua
+
+data\Database.lua
+data\Profiles.lua
+data\Inventory.lua
+data\Recipes.lua
+data\RaidTemplates.lua
+data\WorldBuffs.lua
+data\templates\WorldBuffsAndEngi.lua
+data\templates\MoltenCore.lua
+data\templates\BlackwingLair.lua
+data\templates\AhnQiraj.lua
+data\templates\Naxxramas.lua
+
+ui\UIHelpers.lua
+features\ChatReport.lua
+features\ExportImport.lua
+features\Minimap.lua
+features\Tooltip.lua
+
+ui\MainControls.lua
+ui\MainUI.lua
+ui\ShoppingUI.lua
+ui\RecipeEditorUI.lua
+ui\MaterialsUI.lua
+ui\Worldbuffs.lua
+
+tests\WoWMocks.lua
+tests\TestHelpers.lua
+tests\Suite_Core.lua
+tests\Suite_Materials.lua
+tests\Suite_ChatReport.lua
+tests\Suite_WorldBuffs.lua
+tests\Runner.lua
+
+core\Core.lua

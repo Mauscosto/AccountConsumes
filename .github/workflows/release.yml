@@ -1,0 +1,48 @@
+name: Test & Package Release
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  unit-tests:
+    name: Run Offline Lua Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Lua 5.1 (WoW Runtime Compatible)
+        uses: leafo/gh-actions-lua@v10
+        with:
+          luaVersion: "5.1"
+
+      - name: Run AccountConsumes Test Suite
+        run: lua tests/Runner.lua
+
+  package-release:
+    name: Package Addon Release
+    needs: unit-tests
+    runs-on: ubuntu-latest
+    # Runs on version tags (e.g., v3.1.0) or manual workflow dispatch;
+    # performs a dry-run zip build on standard branch pushes/PRs
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Package with BigWigsMods Packager
+        uses: BigWigsMods/packager@v2
+        with:
+          args: ${{ startsWith(github.ref, 'refs/tags/') && '' || '-d' }}
+        env:
+          CF_API_KEY: ${{ secrets.CF_API_KEY }}
+          WAGO_API_TOKEN: ${{ secrets.WAGO_API_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

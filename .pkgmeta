@@ -1,0 +1,27 @@
+package-as: AccountConsumes
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
+
+externals:
+  libs/LibStub:
+    url: https://wowace.com
+    tag: latest
+  libs/CallbackHandler-1.0:
+    url: https://wowace.com
+    tag: latest
+  libs/LibDataBroker-1.1:
+    url: https://github.com
+    tag: latest
+  libs/LibDBIcon-1.0:
+    url: https://wowace.com
+    tag: latest
+
+ignore:
+  - .github
+  - .gitignore
+  - .luarc.json
+  - .pkgmeta
+  - README.md
+  - tests
