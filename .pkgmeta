@@ -15,5 +15,7 @@ ignore:
   - .gitignore
   - .luarc.json
   - .pkgmeta
+  - .vscode
+  - CHANGELOG.md
   - README.md
   - tests
