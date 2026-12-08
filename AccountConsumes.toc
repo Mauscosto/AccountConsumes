@@ -33,7 +33,7 @@ ui\MainUI.lua
 ui\ShoppingUI.lua
 ui\RecipeEditorUI.lua
 ui\MaterialsUI.lua
-ui\Worldbuffs.lua
+ui\WorldbuffsUI.lua
 
 tests\WoWMocks.lua
 tests\TestHelpers.lua

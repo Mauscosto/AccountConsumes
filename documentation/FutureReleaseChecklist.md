@@ -38,8 +38,16 @@
 |--|--|--|
 | **Workflow passes green, but no release appears** | You ran **Run workflow** on Branch: main instead of ```Tags -> vX.Y.Z```, or left publish_release unchecked. | Re-run Run workflow, switch the dropdown to Tags -> vX.Y.Z, and ensure publish_release is checked.
 | **Release page was created on main (tagged main instead of vX.Y.Z)** | ```github.ref_name``` resolved to main because the workflow ran from the branch dropdown. | Delete the ```main``` release + ```main``` tag on GitHub, then run the workflow from **Tags -> vX.Y.Z**.
-| **403 Resource not accessible by integration on upload | GitHub's default token lacks write permissions for Releases. | Go to repo Settings -> Actions -> General -> Workflow permissions, select Read and write permissions, and click Save.
-| ** BigWigsMods/packager fails fetching libs/** | Temporary network hiccup or an external URL in .pkgmeta was altered. | Re-run the failed job; verify sudo apt-get install -y subversion is in release.yml and .pkgmeta URLs end with their full repo paths.
-| ** Unwanted dev files appear inside the .zip** | New files/folders were added to the repo root without being excluded. |Add the file/folder name under ignore: in .pkgmeta, re-tag (git tag -f vX.Y.Z && git push -f origin vX.Y.Z), and re-run.
+| **403 Resource not accessible by integration on upload** | GitHub's default token lacks write permissions for Releases. | Go to repo Settings -> Actions -> General -> Workflow permissions, select Read and write permissions, and click Save.
+| **BigWigsMods/packager fails fetching libs/** | Temporary network hiccup or an external URL in .pkgmeta was altered. | Re-run the failed job; verify sudo apt-get install -y subversion is in release.yml and .pkgmeta URLs end with their full repo paths.
+| **Unwanted dev files appear inside the .zip** | New files/folders were added to the repo root without being excluded. |Add the file/folder name under ignore: in .pkgmeta, re-tag (git tag -f vX.Y.Z && git push -f origin vX.Y.Z), and re-run.
 | **Tag points to an older commit (missing recent fixes)** | git tag was run before committing your latest changes. |Move the tag to HEAD with git tag -f vX.Y.Z && git push -f origin vX.Y.Z, delete the old GitHub release if needed, and re-run.
 
+### If publish did not work for various reasons
+
+run the following:
+
+```bash
+git tag -f vX.Y.Z
+git push -f origin vX.Y.Z
+```
