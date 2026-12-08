@@ -66,26 +66,24 @@ function EI:SerializeCurrentProfile()
     return "AC1:" .. safeName .. "|" .. table.concat(parts, ",")
 end
 
-if not EI.SerializeToCSV then
-    function EI:SerializeToCSV()
-        ns.DB:ScanCharacterInventory()
-        local profName = ns.DB:GetCurrentProfileName()
-        local items = ns.DB:GetCurrentProfileItems()
-        local lines = { "Profile,ItemID,ItemName,Needed,Available,Missing" }
+function EI:SerializeToCSV()
+    ns.DB:ScanCharacterInventory()
+    local profName = ns.DB:GetCurrentProfileName()
+    local items = ns.DB:GetCurrentProfileItems()
+    local lines = { "Profile,ItemID,ItemName,Needed,Available,Missing" }
 
-        for itemID, data in pairs(items) do
-            local available = ns.DB:GetTotalAvailable(itemID)
-            local missing = math.max(0, data.needed - available)
-            local itemName = GetItemInfo(itemID) or data.name
+    for itemID, data in pairs(items) do
+        local available = ns.DB:GetTotalAvailable(itemID)
+        local missing = math.max(0, data.needed - available)
+        local itemName = ns.DB:GetItemInfoSafe(itemID) or data.name
 
-            local safeProf = '"' .. string.gsub(profName, '"', '""') .. '"'
-            local safeItem = '"' .. string.gsub(itemName, '"', '""') .. '"'
-            table.insert(lines, string.format("%s,%d,%s,%d,%d,%d",
-                safeProf, itemID, safeItem, data.needed, available, missing))
-        end
-
-        return table.concat(lines, "\n")
+        local safeProf = '"' .. string.gsub(profName, '"', '""') .. '"'
+        local safeItem = '"' .. string.gsub(itemName, '"', '""') .. '"'
+        table.insert(lines, string.format("%s,%d,%s,%d,%d,%d",
+            safeProf, itemID, safeItem, data.needed, available, missing))
     end
+
+    return table.concat(lines, "\n")
 end
 
 local function ParseCSVLine(line)
