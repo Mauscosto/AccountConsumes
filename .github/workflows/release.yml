@@ -38,6 +38,9 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Install Subversion for WoWAce externals
+        run: sudo apt-get update && sudo apt-get install -y subversion
+
       - name: Package with BigWigsMods Packager
         uses: BigWigsMods/packager@v2
         with:
