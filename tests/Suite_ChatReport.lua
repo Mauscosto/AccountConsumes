@@ -112,8 +112,8 @@ H:Register("ChatReport: 255-Character Message Splitting", function()
     ns.DB:CreateProfile("TestReport_LongList")
     AccountConsumesDB.inventory = {}
 
-    -- Add 15 items so the combined link string exceeds WoW's 255-char chat limit
-    for i = 1, 15 do
+    -- Add 25 items so the combined link string exceeds WoW's 255-char chat limit
+    for i = 1, 25 do
         ns.DB:AddOrUpdateItem(90000 + i, i * 2)
     end
 
