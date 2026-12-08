@@ -5,18 +5,10 @@ manual-changelog:
   markup-type: markdown
 
 externals:
-  libs/LibStub:
-    url: https://wowace.com
-    tag: latest
-  libs/CallbackHandler-1.0:
-    url: https://wowace.com
-    tag: latest
-  libs/LibDataBroker-1.1:
-    url: https://github.com
-    tag: latest
-  libs/LibDBIcon-1.0:
-    url: https://wowace.com
-    tag: latest
+  libs/LibStub: https://github.com
+  libs/CallbackHandler-1.0: https://github.com
+  libs/LibDataBroker-1.1: https://github.com
+  libs/LibDBIcon-1.0: https://github.com
 
 ignore:
   - .github
