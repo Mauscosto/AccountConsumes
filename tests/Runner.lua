@@ -17,6 +17,7 @@ if isCLI then
         "Suite_Materials.lua",
         "Suite_ChatReport.lua",
         "Suite_WorldBuffs.lua",
+        "Suite_AltCheck.lua",
     }
     for _, file in ipairs(suiteFiles) do
         local chunk, err = loadfileFn(testDir .. file)

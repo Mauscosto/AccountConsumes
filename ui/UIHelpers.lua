@@ -129,4 +129,8 @@ function UI:RefreshAll()
     if ns.WorldBuffsUI and ns.WorldBuffsUI:IsShown() then
         ns.WorldBuffsUI:Refresh()
     end
+    if ns.AltCheckUI and ns.AltCheckUI:IsShown() then
+        ns.AltCheckUI:Refresh()
+    end
+
 end

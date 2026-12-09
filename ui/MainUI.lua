@@ -41,6 +41,14 @@ local buffsBtn = ns.UI:CreateButton(frame, 60, 22, "Buffs", function()
 end)
 buffsBtn:SetPoint("LEFT", matsBtn, "RIGHT", 4, 0)
 
+local altsBtn = ns.UI:CreateButton(frame, 48, 22, "Alts", function()
+    if ns.AltCheckUI then
+        ns.AltCheckUI:Toggle()
+    end
+end)
+altsBtn:SetPoint("LEFT", buffsBtn, "RIGHT", 4, 0)
+
+
 local countBadge = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 countBadge:SetPoint("RIGHT", frame, "RIGHT", -22, 0)
 countBadge:SetPoint("TOP", searchLabel, "TOP", 0, 0)

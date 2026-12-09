@@ -90,6 +90,7 @@ function Mocks:Bootstrap(addonDir)
         "data/Recipes.lua",
         "data/RaidTemplates.lua",
         "data/WorldBuffs.lua",
+        "data/AltCheck.lua",
         "ui/UIHelpers.lua",
         "features/ChatReport.lua",
         "features/ExportImport.lua",
