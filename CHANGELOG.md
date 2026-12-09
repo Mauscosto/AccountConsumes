@@ -4,6 +4,7 @@
 
 ### Added
 - documentation for devs
+- AltCheck module
 
 ### Changed
 - Basic cleanup to make the publish workflow work
