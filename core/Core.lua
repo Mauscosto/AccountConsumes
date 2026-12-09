@@ -49,6 +49,8 @@ SlashCmdList["ACCOUNTCONSUMES"] = function(msg)
         ns.ChatReport:Send()
     elseif msg == "test" then
         ns.Tests:RunAll()
+    elseif msg == "debugboon" then
+        ns.WorldBuffs:DebugPrintBoonLines()
     elseif msg == "help" then
         ns.UI:Print(
         "Commands: |cffffffff/ac|r (toggle tracker), |cffffffff/ac shop|r (shopping list), |cffffffff/ac report|r (post missing to chat), |cffffffff/ac minimap|r (toggle icon), |cffffffff/ac test|r (run smoke tests)")
