@@ -16,6 +16,7 @@ data\Inventory.lua
 data\Recipes.lua
 data\RaidTemplates.lua
 data\WorldBuffs.lua
+data\AltCheck.lua
 data\templates\WorldBuffsAndEngi.lua
 data\templates\MoltenCore.lua
 data\templates\BlackwingLair.lua
@@ -34,6 +35,7 @@ ui\ShoppingUI.lua
 ui\RecipeEditorUI.lua
 ui\MaterialsUI.lua
 ui\WorldbuffsUI.lua
+ui\AltCheckUI.lua
 
 tests\WoWMocks.lua
 tests\TestHelpers.lua
@@ -41,6 +43,7 @@ tests\Suite_Core.lua
 tests\Suite_Materials.lua
 tests\Suite_ChatReport.lua
 tests\Suite_WorldBuffs.lua
+tests\Suite_AltCheck.lua
 tests\Runner.lua
 
 core\Core.lua

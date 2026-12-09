@@ -47,6 +47,8 @@ SlashCmdList["ACCOUNTCONSUMES"] = function(msg)
         ns.Minimap:ToggleIcon()
     elseif msg == "report" then
         ns.ChatReport:Send()
+    elseif msg == "alt" or msg == "alts" then
+        ns.AltCheckUI:Toggle()
     elseif msg == "test" then
         ns.Tests:RunAll()
     elseif msg == "debugboon" then
