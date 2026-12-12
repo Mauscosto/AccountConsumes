@@ -1,5 +1,12 @@
 # AccountConsumes Changelog
 
+## [v3.1.6] - 2026-12-09
+
+### Added
+- Window size & position persistence
+
+### Changed
+
 ## [v3.1.5] - 2026-12-08
 
 ### Added

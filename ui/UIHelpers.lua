@@ -2,12 +2,77 @@ local addonName, ns = ...
 ns.UI = {}
 local UI = ns.UI
 
+local trackedFrames = {}
+
 function UI:Print(msg, colorHex)
     print(string.format("|cff%sAccountConsumes:|r %s", colorHex or "ffcc00", msg))
 end
 
+function UI:SaveWindowLayout(frame)
+    local name = frame and frame:GetName()
+    if not name or not AccountConsumesDB then return end
+
+    AccountConsumesDB.windowLayouts = AccountConsumesDB.windowLayouts or {}
+    local point, _, relPoint, x, y = frame:GetPoint(1)
+    AccountConsumesDB.windowLayouts[name] = {
+        point = point or "CENTER",
+        relPoint = relPoint or "CENTER",
+        x = math.floor((x or 0) + 0.5),
+        y = math.floor((y or 0) + 0.5),
+        width = math.floor((frame:GetWidth() or 400) + 0.5),
+        height = math.floor((frame:GetHeight() or 350) + 0.5),
+    }
+end
+
+function UI:RestoreWindowLayout(frame)
+    local name = frame and frame:GetName()
+    if not name or not AccountConsumesDB or not AccountConsumesDB.windowLayouts then return end
+
+    local saved = AccountConsumesDB.windowLayouts[name]
+    if not saved then return end
+
+    if saved.width and saved.height and saved.width > 50 and saved.height > 50 then
+        frame:SetSize(saved.width, saved.height)
+    end
+
+    if saved.point and saved.relPoint and saved.x and saved.y then
+        frame:ClearAllPoints()
+        frame:SetPoint(saved.point, UIParent, saved.relPoint, saved.x, saved.y)
+    end
+
+    if frame._onResizeCallback then
+        frame._onResizeCallback(frame:GetWidth(), frame:GetHeight())
+    end
+end
+
+function UI:RestoreAllWindowLayouts()
+    for _, frame in ipairs(trackedFrames) do
+        self:RestoreWindowLayout(frame)
+    end
+end
+
+function UI:ResetAllWindowLayouts()
+    if AccountConsumesDB then
+        AccountConsumesDB.windowLayouts = {}
+    end
+    for _, frame in ipairs(trackedFrames) do
+        local def = frame._defaultLayout
+        if def then
+            frame:SetSize(def.width, def.height)
+            frame:ClearAllPoints()
+            frame:SetPoint(def.point, def.relFrame, def.relPoint, def.x, def.y)
+            if frame._onResizeCallback then
+                frame._onResizeCallback(def.width, def.height)
+            end
+        end
+    end
+    self:Print("Reset all window positions and sizes to defaults.", "00ccff")
+end
+
 function UI:MakeResizable(frame, minW, minH, maxW, maxH, onResize)
     frame:SetResizable(true)
+    frame._onResizeCallback = onResize
+
     if frame.SetResizeBounds then
         frame:SetResizeBounds(minW or 300, minH or 220, maxW or 950, maxH or 900)
     else
@@ -29,6 +94,7 @@ function UI:MakeResizable(frame, minW, minH, maxW, maxH, onResize)
     end)
     grip:SetScript("OnMouseUp", function()
         frame:StopMovingOrSizing()
+        UI:SaveWindowLayout(frame)
         if onResize then
             onResize(frame:GetWidth(), frame:GetHeight())
         end
@@ -46,16 +112,40 @@ end
 
 function UI:CreateMovableFrame(name, width, height, title, point, relFrame, relPoint, x, y)
     local f = CreateFrame("Frame", name, UIParent, "BasicFrameTemplateWithInset")
+    local defPoint = point or "CENTER"
+    local defRelFrame = relFrame or UIParent
+    local defRelPoint = relPoint or "CENTER"
+    local defX = x or 0
+    local defY = y or 0
+
+    f._defaultLayout = {
+        width = width,
+        height = height,
+        point = defPoint,
+        relFrame = defRelFrame,
+        relPoint = defRelPoint,
+        x = defX,
+        y = defY,
+    }
+
     f:SetSize(width, height)
-    f:SetPoint(point or "CENTER", relFrame or UIParent, relPoint or "CENTER", x or 0, y or 0)
+    f:SetPoint(defPoint, defRelFrame, defRelPoint, defX, defY)
     f:SetMovable(true)
     f:EnableMouse(true)
     f:SetClampedToScreen(true)
     f:RegisterForDrag("LeftButton")
     f:SetScript("OnDragStart", f.StartMoving)
-    f:SetScript("OnDragStop", f.StopMovingOrSizing)
+    f:SetScript("OnDragStop", function(self)
+        self:StopMovingOrSizing()
+        UI:SaveWindowLayout(self)
+    end)
     f:Hide()
     f.TitleText:SetText(title)
+
+    if name then
+        table.insert(trackedFrames, f)
+    end
+
     return f
 end
 
@@ -132,5 +222,4 @@ function UI:RefreshAll()
     if ns.AltCheckUI and ns.AltCheckUI:IsShown() then
         ns.AltCheckUI:Refresh()
     end
-
 end
