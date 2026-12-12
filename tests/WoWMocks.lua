@@ -44,19 +44,34 @@ DefineMock("GetItemInfo", function(query)
     return nil
 end)
 
-local function CreateMockFrame()
-    local f = {}
+local function CreateMockFrame(name)
+    local f = {
+        _name = name,
+        _width = 400,
+        _height = 350,
+    }
     local noop = function() end
     local methods = {
-        "SetSize", "SetPoint", "SetMovable", "EnableMouse", "RegisterForDrag",
+        "SetPoint", "ClearAllPoints", "SetMovable", "EnableMouse", "RegisterForDrag",
         "RegisterForClicks", "SetScript", "Show", "Hide", "SetFrameStrata",
-        "SetWidth", "SetJustifyH", "SetText", "SetMultiLine", "SetFontObject",
+        "SetJustifyH", "SetText", "SetMultiLine", "SetFontObject",
         "SetAutoFocus", "SetNumeric", "SetScrollChild", "SetFocus", "HighlightText",
         "SetOwner", "SetClampedToScreen", "SetResizable", "SetResizeBounds",
         "SetMinResize", "SetMaxResize", "SetNormalTexture", "SetHighlightTexture",
-        "SetPushedTexture"
+        "SetPushedTexture", "StartMoving", "StartSizing", "StopMovingOrSizing"
     }
     for _, m in ipairs(methods) do f[m] = noop end
+
+    f.SetSize = function(self, w, h)
+        self._width = w or self._width
+        self._height = h or self._height
+    end
+    f.SetWidth = function(self, w) self._width = w or self._width end
+    f.SetHeight = function(self, h) self._height = h or self._height end
+    f.GetWidth = function(self) return self._width end
+    f.GetHeight = function(self) return self._height end
+    f.GetName = function(self) return self._name end
+    f.GetPoint = function() return "CENTER", nil, "CENTER", 0, 0 end
     f.IsShown = function() return false end
     f.GetText = function() return "" end
     f.GetParent = function() return f end
@@ -65,8 +80,8 @@ local function CreateMockFrame()
     return f
 end
 
-DefineMock("UIParent", CreateMockFrame())
-DefineMock("CreateFrame", function() return CreateMockFrame() end)
+DefineMock("UIParent", CreateMockFrame("UIParent"))
+DefineMock("CreateFrame", function(_, name) return CreateMockFrame(name) end)
 
 local origPrint = print
 DefineMock("print", function(...)
